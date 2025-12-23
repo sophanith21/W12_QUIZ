@@ -12,7 +12,6 @@ class NewItem extends StatefulWidget {
 }
 
 class _NewItemState extends State<NewItem> {
-
   // Default settings
   static const defautName = "New grocery";
   static const defaultQuantity = 1;
@@ -46,7 +45,15 @@ class _NewItemState extends State<NewItem> {
   }
 
   void onAdd() {
-    // Will be implemented later - Create and return the new grocery
+    Navigator.pop(
+      context,
+      Grocery(
+        id: "adsad",
+        name: _nameController.text,
+        quantity: int.parse(_quantityController.text),
+        category: _selectedCategory,
+      ),
+    );
   }
 
   @override
@@ -76,7 +83,20 @@ class _NewItemState extends State<NewItem> {
                 Expanded(
                   child: DropdownButtonFormField<GroceryCategory>(
                     initialValue: _selectedCategory,
-                    items: [  ],
+                    items: [
+                      ...GroceryCategory.values.map(
+                        (e) => DropdownMenuItem(
+                          value: e,
+                          child: Row(
+                            spacing: 10,
+                            children: [
+                              Container(color: e.color, width: 15, height: 15),
+                              Text(e.label),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                     onChanged: (value) {
                       if (value != null) {
                         setState(() {
@@ -93,10 +113,7 @@ class _NewItemState extends State<NewItem> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 TextButton(onPressed: onReset, child: const Text('Reset')),
-                ElevatedButton(
-                  onPressed: onAdd,
-                  child: const Text('Add Item'),
-                ),
+                ElevatedButton(onPressed: onAdd, child: const Text('Add Item')),
               ],
             ),
           ],

@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:w12_quiz/data/mock_grocery_repository.dart';
 import 'ui/groceries/grocery_list.dart';
 
-
 void main() {
-
   runApp(const MyApp());
 }
 
@@ -24,7 +23,7 @@ class MyApp extends StatelessWidget {
         ),
         scaffoldBackgroundColor: const Color.fromARGB(255, 50, 58, 60),
       ),
-      home: const GroceryList(),
+      home: GroceryList(groceryList: dummyGroceryItems),
     );
   }
 }
